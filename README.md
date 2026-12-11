@@ -25,8 +25,10 @@ cargo build --release
 ```
 
 Pushing a tag matching `v*` (e.g. `v0.1.0`) builds `.deb` and `.rpm`
-packages via CI and attaches them to a GitHub Release. To build them
-locally:
+packages via CI and attaches them to a GitHub Release. A `v<version>` tag on
+`main` that matches `Cargo.toml`'s version also publishes the crate to
+crates.io with Trusted Publishing, so no registry token is stored. To build
+the packages locally:
 
 ```sh
 cargo install cargo-deb cargo-generate-rpm
